@@ -835,6 +835,35 @@
 
     renderUserBanner();
     renderLeaderboard();
+
+    async function loadExternalQuestions() {
+      try {
+        const res = await fetch("./questions.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const existingIds = new Set(QUESTIONS.map(q => q.id));
+        CATEGORIES.forEach(cat => {
+          const list = Array.isArray(data[cat.id]) ? data[cat.id] : [];
+          list.forEach((item, idx) => {
+            if (!Array.isArray(item) || item.length < 2 || !Array.isArray(item[1])) return;
+            const id = `ext_${cat.id}_${idx + 1}_${item[0].slice(0, 18)}`;
+            if (existingIds.has(id)) return;
+            existingIds.add(id);
+            QUESTIONS.push({
+              id,
+              category: cat.id,
+              question: item[0],
+              options: item[1],
+              answer: item[1][0]
+            });
+          });
+        });
+        renderCategories();
+      } catch {
+        // يبقى شغال على البنك الأساسي إذا لم يوجد الملف أو كان محلياً
+      }
+    }
+    loadExternalQuestions();
   </script>
 </body>
 </html>
