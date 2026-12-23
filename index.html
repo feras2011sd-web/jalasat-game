@@ -1,148 +1,846 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>جلسات | مولّد أسئلة وتحديات</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جلسات | تحدي الأسبوع</title>
   <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.2);
+    }
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
       margin: 0;
-      padding: 20px;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      padding: 16px;
       display: flex;
       justify-content: center;
-      align-items: center;
-      min-height: 90vh;
+      align-items: flex-start;
     }
-    .card {
-      background: #1e293b;
-      padding: 24px;
-      border-radius: 20px;
+    .app {
       width: 100%;
-      max-width: 420px;
-      text-align: center;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      max-width: 560px;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-    h1 { margin-top: 0; font-size: 24px; color: #38bdf8; }
-    .cats { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 18px; }
-    .cat-btn {
-      background: #334155;
-      color: #fff;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-size: 14px;
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .week-pill {
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    button {
+      font: inherit;
       cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-weight: 700;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
     }
-    .cat-btn.active { background: #38bdf8; color: #0f172a; font-weight: bold; }
-    .box {
-      background: #0f172a;
-      border-radius: 14px;
-      padding: 24px 16px;
-      min-height: 110px;
+    button:active { transform: scale(0.98); }
+    .tab-btn {
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #06131f;
+      border-color: transparent;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+      margin-bottom: 12px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #05131f;
+      width: 100%;
+    }
+    .btn-secondary {
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--text);
+      width: 100%;
+      margin-top: 8px;
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .cat-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      text-align: right;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      margin-bottom: 16px;
-      font-size: 19px;
-      line-height: 1.5;
+      gap: 4px;
     }
-    .answer { color: #4ade80; font-size: 16px; margin-top: 12px; display: none; }
-    .actions { display: flex; gap: 10px; }
-    .main-btn {
-      flex: 1;
-      background: #38bdf8;
-      color: #0f172a;
-      border: none;
-      padding: 14px;
+    .cat-btn small { color: var(--muted); font-weight: 500; }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
+      padding: 10px;
+      text-align: center;
     }
-    .sec-btn {
-      background: #475569;
-      color: #fff;
-      border: none;
-      padding: 14px 16px;
+    .stat strong { display: block; font-size: 1.15rem; }
+    .stat span { font-size: 0.78rem; color: var(--muted); }
+    .timer-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: var(--card);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .timer-bar {
+      height: 100%;
+      width: 100%;
+      background: var(--accent);
+      transition: width 0.2s linear, background 0.2s ease;
+    }
+    .question-text {
+      font-size: 1.15rem;
+      line-height: 1.6;
+      font-weight: 700;
+      margin: 0 0 14px;
+    }
+    .options {
+      display: grid;
+      gap: 9px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .option-btn.correct {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: var(--accent-2);
+      color: #dcfce7;
+    }
+    .option-btn.wrong {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: var(--danger);
+      color: #fee2e2;
+    }
+    .toast {
+      margin-top: 12px;
+      padding: 10px 12px;
       border-radius: 12px;
-      font-size: 15px;
-      cursor: pointer;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 0.92rem;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
+    .lb-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .lb-tab {
+      white-space: nowrap;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .lb-tab.active {
+      background: var(--accent-2);
+      color: #052e16;
+      border-color: transparent;
+    }
+    .lb-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .lb-row small { color: var(--muted); display: block; font-size: 0.78rem; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .row-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>مولّد أسئلة الجلسات</h1>
-    <div class="cats">
-      <button class="cat-btn active" onclick="setCat('الكل', this)">الكل</button>
-      <button class="cat-btn" onclick="setCat('تاريخ', this)">تاريخ</button>
-      <button class="cat-btn" onclick="setCat('جغرافيا', this)">جغرافيا</button>
-      <button class="cat-btn" onclick="setCat('لغة', this)">لغة</button>
-      <button class="cat-btn" onclick="setCat('تحدي', this)">تحديات</button>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">جلسات · تحدي الأسبوع</div>
+      <div class="week-pill" id="weekLabel">الأسبوع الحالي</div>
     </div>
 
-    <div class="box">
-      <div id="question">اضغط على "سؤال جديد" عشان تبدأ الجلسة!</div>
-      <div id="answer" class="answer"></div>
+    <div class="nav-tabs">
+      <button class="tab-btn active" data-panel="playPanel">اللعب</button>
+      <button class="tab-btn" data-panel="lbPanel">الترتيب</button>
+      <button class="tab-btn" data-panel="authPanel">الحساب</button>
     </div>
 
-    <div class="actions">
-      <button class="sec-btn" onclick="toggleAnswer()">الإجابة</button>
-      <button class="main-btn" onclick="nextItem()">سؤال جديد</button>
-    </div>
+    <!-- شاشة اللعب -->
+    <section id="playPanel" class="panel active">
+      <div class="card" id="userBanner">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <strong id="currentUserLabel">وضع الضيف</strong>
+            <div class="muted" id="syncStatus">التخزين المحلي مفعّل (أضف FIREBASE_CONFIG للمزامنة السحابية)</div>
+          </div>
+          <button class="btn-secondary" id="quickAuthBtn" style="width:auto;margin:0;padding:8px 12px;">دخول / حساب</button>
+        </div>
+      </div>
+
+      <div class="card" id="categoryScreen">
+        <h3 style="margin:0 0 10px;">اختر الفئة</h3>
+        <div class="categories" id="categoryGrid"></div>
+      </div>
+
+      <div class="card" id="gameScreen" style="display:none;">
+        <div class="stats-row">
+          <div class="stat"><strong id="scoreVal">0</strong><span>نقاط الفئة</span></div>
+          <div class="stat"><strong id="streakVal">0 🔥</strong><span>سلسلة متتالية</span></div>
+          <div class="stat"><strong id="timerVal">10s</strong><span>الوقت المتبقي</span></div>
+        </div>
+        <div class="timer-bar-wrap">
+          <div class="timer-bar" id="timerBar"></div>
+        </div>
+        <div class="muted" id="qMeta" style="margin-bottom:6px;"></div>
+        <p class="question-text" id="questionText"></p>
+        <div class="options" id="optionsBox"></div>
+        <div class="toast" id="toastBox">اختر الإجابة قبل انتهاء 10 ثوانٍ</div>
+        <div class="row-actions">
+          <button class="btn-secondary" id="backToCatsBtn" style="flex:1;margin:0;">← الفئات</button>
+          <button class="btn-primary" id="nextQBtn" style="flex:1;display:none;">السؤال التالي</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- شاشة الترتيب -->
+    <section id="lbPanel" class="panel">
+      <div class="card">
+        <h3 style="margin:0 0 10px;">لوحة الترتيب الأسبوعي</h3>
+        <div class="lb-tabs" id="lbTabs"></div>
+        <div id="lbList"></div>
+      </div>
+    </section>
+
+    <!-- شاشة الحساب -->
+    <section id="authPanel" class="panel">
+      <div class="card">
+        <h3 style="margin:0 0 10px;">تسجيل الدخول أو إنشاء حساب</h3>
+        <label for="usernameInput">اسم المستخدم</label>
+        <input id="usernameInput" type="text" placeholder="مثال: فهد" autocomplete="username" />
+        <label for="passwordInput">كلمة المرور</label>
+        <input id="passwordInput" type="password" placeholder="••••••••" autocomplete="current-password" />
+        <button class="btn-primary" id="loginBtn">دخول / إنشاء حساب</button>
+        <button class="btn-secondary" id="guestBtn">الاستمرار كضيف</button>
+        <div class="row-actions" style="margin-top:12px;">
+          <button class="btn-danger" id="resetQuestionsBtn" style="flex:1;">إعادة ضبط الأسئلة المجابة</button>
+          <button class="btn-secondary" id="logoutBtn" style="flex:1;margin:0;">تسجيل خروج</button>
+        </div>
+        <div class="toast" id="authMsg">يمكنك اللعب كضيف أو بحساب لحفظ الأسئلة غير المكررة.</div>
+      </div>
+    </section>
   </div>
 
   <script>
-    const data = [
-      { c: 'تاريخ', q: 'من هو مؤسس الدولة السعودية الأولى؟', a: 'الإمام محمد بن سعود (عام 1139هـ)' },
-      { c: 'تاريخ', q: 'في أي عام هجري وقعت غزوة بدر الكبرى؟', a: 'السنة الثانية للهجرة' },
-      { c: 'تاريخ', q: 'ما هي أول عاصمة في التاريخ الإسلامي؟', a: 'المدينة المنورة' },
-      { c: 'جغرافيا', q: 'ما هي أصغر دولة عربية من حيث المساحة؟', a: 'البحرين' },
-      { c: 'جغرافيا', q: 'ما هي عاصمة إسبانيا؟', a: 'مدريد' },
-      { c: 'جغرافيا', q: 'ما هو أطول نهر في العالم؟', a: 'نهر النيل' },
-      { c: 'لغة', q: 'ما جمع كلمة "عندليب" في اللغة العربية؟', a: 'عنادل' },
-      { c: 'لغة', q: 'ما معنى كلمة "الغضنفر"؟', a: 'الأسد' },
-      { c: 'لغة', q: 'ما مفرد كلمة "شياطين"؟', a: 'شيطان' },
-      { c: 'تحدي', q: 'اذكر 5 عواصم عربية في أقل من 15 ثانية!', a: 'تحدي بدون إجابة محددة' },
-      { c: 'تحدي', q: 'اذكر 3 كلمات تنتهي بحرف الواو والنون بدون أن تكون جمع مذكر سالم!', a: 'مثل: ليمون، زيتون، قانون، كرتون' },
-      { c: 'تحدي', q: 'صف شيء في الغرفة بدون ما تذكر اسمه وخل الباقين يخمنونه!', a: 'تحدي تفاعلي' }
+    // اختياري: الصق إعدادات مشروع Firebase هنا لتمكين المزامنة السحابية بين الأجهزة
+    const FIREBASE_CONFIG = null;
+
+    const CATEGORIES = [
+      { id: "history", name: "تاريخ" },
+      { id: "geography", name: "جغرافيا" },
+      { id: "language", name: "لغة" },
+      { id: "challenges", name: "تحديات" },
+      { id: "general", name: "ثقافة عامة" }
     ];
 
-    let currentCat = 'الكل';
-    let lastIndex = -1;
+    const BASE_BANK = {
+      history: [
+        ["في أي عام سقطت الأندلس بسقوط غرناطة؟", ["1492م", "1258م", "1099م", "1453م"]],
+        ["من هو مؤسس الدولة العباسية؟", ["أبو العباس السفاح", "هارون الرشيد", "المأمون", "عمر بن عبدالعزيز"]],
+        ["ما المعركة التي انتصر فيها المسلمون على الصليبيين عام 1187م؟", ["حطين", "عين جالوت", "القادسية", "بدر"]],
+        ["في أي قرن بدأت الثورة الصناعية في بريطانيا؟", ["الثامن عشر", "السادس عشر", "التاسع عشر", "العشرون"]],
+        ["من أول خليفة راشدي؟", ["أبو بكر الصديق", "عمر بن الخطاب", "عثمان بن عفان", "علي بن أبي طالب"]],
+        ["ما اسم المدينة التي كانت عاصمة الدولة الأموية؟", ["دمشق", "بغداد", "القاهرة", "قرطبة"]],
+        ["في أي عام هبط الإنسان لأول مرة على سطح القمر؟", ["1969م", "1957م", "1975م", "1961م"]],
+        ["من هو القائد الذي فتح القسطنطينية عام 1453م؟", ["السلطان محمد الفاتح", "سليمان القانوني", "بيبرس", "صلاح الدين"]],
+        ["ما اسم الاتفاقية التي أنهت الحرب العالمية الأولى؟", ["فرساي", "يالطا", "وستفاليا", "كامب ديفيد"]],
+        ["أين وُلد نابليون بونابرت؟", ["كورسيكا", "باريس", "روما", "مدريد"]],
+        ["ما الحضارة التي بنت مدينة ماتشو بيتشو؟", ["الإنكا", "المايا", "الأزتك", "الفراعنة"]],
+        ["من هو الرحالة العربي الذي لقب بأمير الرحالة؟", ["ابن بطوطة", "الإدريسي", "ابن جبير", "المسعودي"]],
+        ["في أي عام تأسست هيئة الأمم المتحدة؟", ["1945م", "1919م", "1955م", "1939م"]],
+        ["ما اسم الكتاب الذي ألّفه الخوارزمي في الجبر؟", ["الجبر والمقابلة", "القانون", "الشفاء", "المقدمة"]],
+        ["من هو مؤلف كتاب مقدمة ابن خلدون؟", ["ابن خلدون", "الطبري", "ابن كثير", "الجاحظ"]],
+        ["أي إمبراطورية حكمها يوليوس قيصر؟", ["الرومانية", "الفارسية", "المغولية", "البيزنطية"]],
+        ["ما اسم القناة التي افتُتحت عام 1869م في مصر؟", ["قناة السويس", "قناة بنما", "قناة الإسكندرية", "قناة الدلتا"]],
+        ["من هو أول رائد فضاء في التاريخ؟", ["يوري غاغارين", "نيل أرمسترونغ", "باز ألدرين", "جون غلين"]],
+        ["في أي مدينة وُقّع ميثاق تأسيس جامعة الدول العربية؟", ["القاهرة", "دمشق", "بيروت", "الرياض"]],
+        ["ما اسم السفينة الشهيرة التي غرقت في رحلتها الأولى عام 1912م؟", ["تيتانيك", "بريتانيك", "ماي فلاور", "فيكتوريا"]],
+        ["من هو العالم الذي وضع قوانين الحركة الثلاثة؟", ["إسحاق نيوتن", "غاليليو", "كبلر", "ماكسويل"]]
+      ],
+      geography: [
+        ["ما أطول نهر في العالم؟", ["النيل", "الأمازون", "اليانغتسي", "المسيسيبي"]],
+        ["ما هي أصغر دولة في العالم من حيث المساحة؟", ["الفاتيكان", "موناكو", "سان مارينو", "ليختنشتاين"]],
+        ["ما عاصمة أستراليا؟", ["كانبرا", "سيدني", "ملبورن", "بريسبان"]],
+        ["أي مضيق يفصل بين آسيا وأوروبا في تركيا؟", ["البوسفور", "هرمز", "جبل طارق", "باب المندب"]],
+        ["ما أكبر صحراء حارة في العالم؟", ["الصحراء الكبرى", "الربع الخالي", "غوبي", "أتكاما"]],
+        ["في أي قارة تقع دولة سورينام؟", ["أمريكا الجنوبية", "أفريقيا", "آسيا", "أمريكا الوسطى"]],
+        ["ما أعلى جبل في العالم فوق مستوى سطح البحر؟", ["إيفرست", "كي 2", "كليمنجارو", "مون بلان"]],
+        ["ما الدولة التي تمتلك أطول ساحل بحري في العالم؟", ["كندا", "إندونيسيا", "روسيا", "أستراليا"]],
+        ["ما عاصمة كندا؟", ["أوتاوا", "تورونتو", "فانكوفر", "مونتريال"]],
+        ["أي بحر يقع بين الأردن وفلسطين؟", ["البحر الميت", "البحر الأحمر", "بحر قزوين", "بحر إيجة"]],
+        ["ما هي العملة الرسمية لليابان؟", ["الين", "الوون", "اليوان", "البيزو"]],
+        ["في أي دولة يقع نهر الدانوب أكثر من أي دولة أخرى؟", ["المجر", "ألمانيا", "النمسا", "رومانيا"]],
+        ["ما أكبر جزيرة في العالم؟", ["غرينلاند", "مدغشقر", "بورنيو", "آيسلندا"]],
+        ["ما عاصمة البرازيل؟", ["برازيليا", "ريو دي جانيرو", "ساو باولو", "سلفادور"]],
+        ["أي محيط هو الأكبر مساحة؟", ["الهادئ", "الأطلسي", "الهندي", "المتجمد الجنوبي"]],
+        ["ما اسم الصحراء الموجودة في جنوب السعودية والإمارات وعمان؟", ["الربع الخالي", "النفود", "الدهناء", "ثار"]],
+        ["في أي دولة تقع مدينة مراكش؟", ["المغرب", "تونس", "الجزائر", "مصر"]],
+        ["ما اسم خط العرض صفر؟", ["خط الاستواء", "مدار السرطان", "مدار الجدي", "غرينتش"]],
+        ["ما عاصمة سويسرا؟", ["برن", "زيورخ", "جنيف", "بازل"]],
+        ["أي دولة تُعرف بأرض الألف بحيرة؟", ["فنلندا", "النرويج", "السويد", "آيسلندا"]],
+        ["ما أعمق خندق بحري في العالم؟", ["خندق ماريانا", "خندق بورتوريكو", "خندق جاوة", "خندق تونغا"]]
+      ],
+      language: [
+        ["ما إعراب كلمة (الكتابُ) في جملة: قرأ محمدُ الكتابَ؟", ["مفعول به منصوب", "فاعل مرفوع", "مبتدأ مرفوع", "خبر مرفوع"]],
+        ["ما مرادف كلمة (الوجل)؟", ["الخوف", "الفرح", "الكرم", "السرعة"]],
+        ["ما جمع كلمة (امرأة) في اللغة العربية؟", ["نساء", "امرآت", "مرائر", "نسوة فقط"]],
+        ["أي من الكلمات التالية ممنوعة من الصرف؟", ["أحمد", "كتاب", "قلم", "معلم"]],
+        ["ما ضد كلمة (الإسهاب)؟", ["الإيجاز", "الإطناب", "التكرار", "البيان"]],
+        ["ما نوع الهمزة في كلمة (استغفار)؟", ["همزة وصل", "همزة قطع", "همزة متطرفة", "همزة مد"]],
+        ["من لقب بشاعر النيل؟", ["حافظ إبراهيم", "أحمد شوقي", "محمود درويش", "نزار قباني"]],
+        ["ما معنى كلمة (التريث)؟", ["التأني والتمهل", "العجلة", "التردد", "الغضب"]],
+        ["ما وزن الفعل (استخرج)؟", ["استفعل", "افتعل", "انفعل", "تفاعل"]],
+        ["في أي باب يُصنّف حرف (الواو) في (وعد)؟", ["مثال واوي", "أجوف", "ناقص", "لفيف"]],
+        ["ما جمع (صديق)؟", ["أصدقاء", "صداقات", "صوادق", "مصادق"]],
+        ["ما معنى (أبلج)؟", ["مشرق واضح", "مظلم", "حزين", "بطيء"]],
+        ["أي أداة تفيد النفي والاستقبال؟", ["لن", "لم", "لما", "ما"]],
+        ["ما اسم الكتاب المشهور للجاحظ؟", ["البيان والتبيين", "الكامل", "العقد الفريد", "الأغاني"]],
+        ["ما مفرد كلمة (أقاحي)؟", ["أقحوان", "قحو", "أقحة", "قحوانة"]],
+        ["ما علامة نصب جمع المؤنث السالم؟", ["الكسرة", "الفتحة", "الياء", "الألف"]],
+        ["ما ضد كلمة (الغثّ)؟", ["السمين الجيد", "الضعيف", "القليل", "القديم"]],
+        ["ما نوع (ما) في: ما أجمل السماء؟", ["تعجبية", "موصولة", "استفهامية", "نافية"]],
+        ["من صاحب ديوان (الأعمال الكاملة) الملقب بشاعر الخضراء؟", ["أبو القاسم الشابي", "إيليا أبو ماضي", "بدر شاكر السياب", "المتنبي"]],
+        ["ما معنى (الجلد) في الجملة: اتصف بالجلد؟", ["الصبر والتحمل", "السرعة", "البلاغة", "الذكاء"]],
+        ["أي كلمة كُتبت همزتها صحيحة؟", ["مسؤول", "مسئول فقط", "مؤسول", "مسؤل"]]
+      ],
+      challenges: [
+        ["إذا كان معك 3 تفاحات وأخذت منها 2، فكم تفاحة معك؟", ["2", "1", "3", "0"]],
+        ["ما الرقم التالي في المتتالية: 2، 6، 12، 20، 30، ...؟", ["42", "36", "40", "48"]],
+        ["شيء يمشي بلا أرجل ويدخل الأذنين بلا استئذان؟", ["الصوت", "الظل", "الماء", "الهواء"]],
+        ["كم شهرًا في السنة يحتوي على 28 يومًا على الأقل؟", ["12 شهرًا", "شهر واحد", "شهران", "6 أشهر"]],
+        ["ما العدد الذي إذا ضربته في نفسه ثم أضفت 1 أصبح 50؟", ["7", "6", "8", "9"]],
+        ["ما الشيء الذي كلما زاد نقص؟", ["العمر", "المال", "الوقت", "الظل"]],
+        ["إذا سبقت الثاني في سباق، ففي أي مركز أصبحت؟", ["الثاني", "الأول", "الثالث", "الأخير"]],
+        ["ما الرقم الذي يقبل القسمة على 2 و3 و5 معًا؟", ["30", "25", "18", "40"]],
+        ["بيت ليس فيه أبواب ولا نوافذ؟", ["بيت الشعر", "البيض", "الكهف", "الخيمة"]],
+        ["ما ناتج: (8 + 2) × 3 - 4؟", ["26", "22", "30", "18"]],
+        ["كم مرة يتطابق عقربا الساعة في 12 ساعة؟", ["11 مرة", "12 مرة", "24 مرة", "10 مرات"]],
+        ["ما الشيء الذي يكتب ولا يقرأ؟", ["القلم", "الكتاب", "الورقة", "الحبر"]],
+        ["إذا كان اليوم الأربعاء، فبعد 100 يوم يكون؟", ["الجمعة", "السبت", "الخميس", "الأحد"]],
+        ["ما الكلمة التي تُقرأ من اليمين واليسار بنفس الشكل؟", ["توت", "باب", "قلم", "شمس"]],
+        ["ما ناتج قسمة 144 على 12؟", ["12", "14", "11", "10"]],
+        ["له رأس وليس له عينان ولا فم؟", ["الدبوس", "القلم", "المسمار", "الكمبيوتر"]],
+        ["ثلاثة أعداد متتالية مجموعها 33، ما أوسطها؟", ["11", "10", "12", "9"]],
+        ["كم عدد الأضلاع في الشكل السداسي؟", ["6", "5", "7", "8"]],
+        ["ما الشيء الذي يكبر كلما أخذت منه؟", ["الحفرة", "الجبل", "النار", "البالون"]],
+        ["ما ناتج 2 أس 5؟", ["32", "10", "25", "64"]],
+        ["إذا كان ثمن قلم ودفتر 15 والدفتر أغلى بـ 9، فكم القلم؟", ["3", "6", "5", "4"]]
+      ],
+      general: [
+        ["ما الكوكب المعروف بالكوكب الأحمر؟", ["المريخ", "الزهرة", "عطارد", "المشتري"]],
+        ["كم عدد عظام جسم الإنسان البالغ تقريبًا؟", ["206", "196", "220", "180"]],
+        ["ما الغاز الأكثر وفرة في الغلاف الجوي للأرض؟", ["النيتروجين", "الأكسجين", "ثاني أكسيد الكربون", "الأرجون"]],
+        ["ما أسرع حيوان بري في العالم؟", ["الفهد", "الغزال", "النمر", "الحصان"]],
+        ["ما الجهاز الذي يقيس الزلازل؟", ["السيزموغراف", "البارومتر", "الهيدرومتر", "الأنيمومتر"]],
+        ["كم عدد ألوان قوس قزح التقليدية؟", ["7", "6", "8", "5"]],
+        ["ما العنصر الكيميائي الذي رمزه Au؟", ["الذهب", "الفضة", "الألومنيوم", "النحاس"]],
+        ["أي عضو في جسم الإنسان يضخ الدم؟", ["القلب", "الكبد", "الرئة", "الكلية"]],
+        ["ما اسم أكبر كوكب في المجموعة الشمسية؟", ["المشتري", "زحل", "أورانوس", "نبتون"]],
+        ["كم عدد أسنان الإنسان البالغ الطبيعية؟", ["32", "28", "30", "36"]],
+        ["ما الفيتامين الذي ينتجه الجلد عند التعرض للشمس؟", ["فيتامين D", "فيتامين C", "فيتامين A", "فيتامين B12"]],
+        ["ما أصلب مادة طبيعية معروفة؟", ["الألماس", "الكوارتز", "الجرانيت", "الحديد"]],
+        ["كم تستغرق الأرض للدوران حول نفسها مرة واحدة؟", ["24 ساعة", "12 ساعة", "365 يومًا", "28 يومًا"]],
+        ["ما اسم الحيوان الذي يمتلك أطول رقبة؟", ["الزرافة", "الفيل", "النعامة", "الجمل"]],
+        ["ما وحدة قياس شدة التيار الكهربائي؟", ["الأمبير", "الفولت", "الأوم", "الواط"]],
+        ["في أي عضو توجد طبلة الأذن؟", ["الأذن", "العين", "الأنف", "الحنجرة"]],
+        ["ما اسم المجرة التي تضم كوكب الأرض؟", ["درب التبانة", "أندروميدا", "الفرس الأعظم", "الدوامة"]],
+        ["أي كوكب يمتلك حلقات واضحة ومميزة؟", ["زحل", "عطارد", "المريخ", "الزهرة"]],
+        ["ما هو الحيوان الثديي القادر على الطيران الحقيقي؟", ["الخفاش", "السنجاب الطائر", "البطريق", "الطاووس"]],
+        ["كم عدد قلوب الأخطبوط؟", ["3", "1", "2", "4"]],
+        ["ما اسم العملية التي تصنع بها النباتات غذاءها؟", ["البناء الضوئي", "التنفس الخلوي", "التبخر", "التخمر"]]
+      ]
+    };
 
-    function setCat(cat, btn) {
-      currentCat = cat;
-      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      nextItem();
+    const QUESTIONS = [];
+    for (const cat of CATEGORIES) {
+      BASE_BANK[cat.id].forEach(([q, opts], idx) => {
+        QUESTIONS.push({
+          id: `${cat.id}_${idx + 1}`,
+          category: cat.id,
+          question: q,
+          options: opts,
+          answer: opts[0]
+        });
+      });
     }
 
-    function nextItem() {
-      const list = currentCat === 'الكل' ? data : data.filter(item => item.c === currentCat);
-      if (!list.length) return;
-      let idx = Math.floor(Math.random() * list.length);
-      if (list.length > 1 && idx === lastIndex) idx = (idx + 1) % list.length;
-      lastIndex = idx;
-
-      document.getElementById('question').textContent = list[idx].q;
-      const ansEl = document.getElementById('answer');
-      ansEl.textContent = 'الجواب: ' + list[idx].a;
-      ansEl.style.display = 'none';
+    function getWeekKey() {
+      const now = new Date();
+      const d = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+      const dayNum = d.getUTCDay() || 7;
+      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+      const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+      return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, "0")}`;
     }
 
-    function toggleAnswer() {
-      const ansEl = document.getElementById('answer');
-      if (ansEl.textContent) {
-        ansEl.style.display = ansEl.style.display === 'block' ? 'none' : 'block';
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getStreakBonus(streak) {
+      if (streak === 3) return 3;
+      if (streak === 5) return 5;
+      if (streak === 8) return 8;
+      if (streak === 10) return 10;
+      if (streak > 10 && streak % 5 === 0) return 10;
+      return 0;
+    }
+
+    const STORAGE_KEY = "jalasat_weekly_v1";
+    function loadState() {
+      const week = getWeekKey();
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        if (raw.week !== week) {
+          return {
+            week,
+            users: raw.users || {},
+            sessionUser: raw.sessionUser || null,
+            guestAnswered: [],
+            guestScores: { history: 0, geography: 0, language: 0, challenges: 0, general: 0 },
+            leaderboard: {}
+          };
+        }
+        return {
+          week,
+          users: raw.users || {},
+          sessionUser: raw.sessionUser || null,
+          guestAnswered: raw.guestAnswered || [],
+          guestScores: raw.guestScores || { history: 0, geography: 0, language: 0, challenges: 0, general: 0 },
+          leaderboard: raw.leaderboard || {}
+        };
+      } catch {
+        return {
+          week,
+          users: {},
+          sessionUser: null,
+          guestAnswered: [],
+          guestScores: { history: 0, geography: 0, language: 0, challenges: 0, general: 0 },
+          leaderboard: {}
+        };
       }
     }
-  </script>
 
-  <script data-goatcounter="https://jalasat.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    async function hashPassword(pass) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pass));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    let state = loadState();
+    let activeCategory = null;
+    let queue = [];
+    let currentQ = null;
+    let streak = 0;
+    let timerId = null;
+    let timeLeft = 10;
+    let locked = false;
+    let activeLbCat = "all";
+
+    const weekLabel = document.getElementById("weekLabel");
+    const currentUserLabel = document.getElementById("currentUserLabel");
+    const categoryGrid = document.getElementById("categoryGrid");
+    const categoryScreen = document.getElementById("categoryScreen");
+    const gameScreen = document.getElementById("gameScreen");
+    const scoreVal = document.getElementById("scoreVal");
+    const streakVal = document.getElementById("streakVal");
+    const timerVal = document.getElementById("timerVal");
+    const timerBar = document.getElementById("timerBar");
+    const qMeta = document.getElementById("qMeta");
+    const questionText = document.getElementById("questionText");
+    const optionsBox = document.getElementById("optionsBox");
+    const toastBox = document.getElementById("toastBox");
+    const nextQBtn = document.getElementById("nextQBtn");
+    const lbTabs = document.getElementById("lbTabs");
+    const lbList = document.getElementById("lbList");
+
+    weekLabel.textContent = `الأسبوع ${state.week}`;
+    if (FIREBASE_CONFIG) {
+      document.getElementById("syncStatus").textContent = "تم اكتشاف إعدادات Firebase";
+    }
+
+    function getCurrentProfile() {
+      if (state.sessionUser && state.users[state.sessionUser]) {
+        const u = state.users[state.sessionUser];
+        u.answeredIds = u.answeredIds || [];
+        u.scores = u.scores || { history: 0, geography: 0, language: 0, challenges: 0, general: 0 };
+        return { name: state.sessionUser, isGuest: false, data: u };
+      }
+      return {
+        name: "ضيف",
+        isGuest: true,
+        data: { answeredIds: state.guestAnswered, scores: state.guestScores }
+      };
+    }
+
+    function syncLeaderboardEntry() {
+      const prof = getCurrentProfile();
+      if (prof.isGuest) return;
+      state.leaderboard[prof.name] = { ...prof.data.scores };
+      saveState();
+    }
+
+    function renderUserBanner() {
+      const prof = getCurrentProfile();
+      currentUserLabel.textContent = prof.isGuest ? "وضع الضيف" : `الحساب: ${prof.name}`;
+      renderCategories();
+    }
+
+    function renderCategories() {
+      const prof = getCurrentProfile();
+      categoryGrid.innerHTML = "";
+      CATEGORIES.forEach(cat => {
+        const total = QUESTIONS.filter(q => q.category === cat.id).length;
+        const done = QUESTIONS.filter(q => q.category === cat.id && prof.data.answeredIds.includes(q.id)).length;
+        const remaining = total - done;
+        const btn = document.createElement("button");
+        btn.className = "cat-btn";
+        btn.innerHTML = `<span>${cat.name}</span><small>نقاطك: ${prof.data.scores[cat.id] || 0} · متبقي: ${remaining}/${total}</small>`;
+        btn.onclick = () => startCategory(cat.id);
+        categoryGrid.appendChild(btn);
+      });
+    }
+
+    function startCategory(catId) {
+      const prof = getCurrentProfile();
+      activeCategory = catId;
+      const available = QUESTIONS.filter(q => q.category === catId && !prof.data.answeredIds.includes(q.id));
+      if (!available.length) {
+        alert("أنهيت جميع الأسئلة المتاحة في هذه الفئة! يمكنك إعادة ضبطها من تبويب الحساب.");
+        return;
+      }
+      queue = shuffleArray(available);
+      streak = 0;
+      categoryScreen.style.display = "none";
+      gameScreen.style.display = "block";
+      loadNextQuestion();
+    }
+
+    function clearTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function loadNextQuestion() {
+      clearTimer();
+      locked = false;
+      nextQBtn.style.display = "none";
+      const prof = getCurrentProfile();
+      scoreVal.textContent = prof.data.scores[activeCategory] || 0;
+      streakVal.textContent = `${streak} 🔥`;
+
+      if (!queue.length) {
+        questionText.textContent = "رائع! أنهيت جميع أسئلة هذه الفئة بدون تكرار.";
+        optionsBox.innerHTML = "";
+        toastBox.textContent = "اختر فئة أخرى أو راجع الترتيب.";
+        timerVal.textContent = "0s";
+        timerBar.style.width = "0%";
+        return;
+      }
+
+      currentQ = queue.pop();
+      const catName = CATEGORIES.find(c => c.id === activeCategory)?.name || "";
+      qMeta.textContent = `الفئة: ${catName} · متبقي في الجلسة: ${queue.length + 1}`;
+      questionText.textContent = currentQ.question;
+
+      const shuffledOpts = shuffleArray(currentQ.options);
+      optionsBox.innerHTML = "";
+      shuffledOpts.forEach(opt => {
+        const b = document.createElement("button");
+        b.className = "option-btn";
+        b.textContent = opt;
+        b.onclick = () => handleAnswer(opt, b);
+        optionsBox.appendChild(b);
+      });
+
+      toastBox.textContent = "أجب خلال 10 ثوانٍ";
+      timeLeft = 10;
+      timerVal.textContent = "10s";
+      timerBar.style.width = "100%";
+      timerBar.style.background = "var(--accent)";
+
+      const startAt = Date.now();
+      timerId = setInterval(() => {
+        const elapsed = (Date.now() - startAt) / 1000;
+        timeLeft = Math.max(0, 10 - elapsed);
+        timerVal.textContent = `${Math.ceil(timeLeft)}s`;
+        timerBar.style.width = `${(timeLeft / 10) * 100}%`;
+        if (timeLeft <= 3) timerBar.style.background = "var(--danger)";
+        else if (timeLeft <= 6) timerBar.style.background = "var(--warn)";
+        if (timeLeft <= 0) {
+          clearTimer();
+          handleAnswer(null, null);
+        }
+      }, 100);
+    }
+
+    function handleAnswer(chosen, btnEl) {
+      if (locked) return;
+      locked = true;
+      clearTimer();
+
+      const prof = getCurrentProfile();
+      if (!prof.data.answeredIds.includes(currentQ.id)) {
+        prof.data.answeredIds.push(currentQ.id);
+      }
+
+      const buttons = Array.from(optionsBox.querySelectorAll("button"));
+      buttons.forEach(b => {
+        b.disabled = true;
+        if (b.textContent === currentQ.answer) b.classList.add("correct");
+      });
+
+      if (chosen === currentQ.answer) {
+        streak += 1;
+        const bonus = getStreakBonus(streak);
+        const totalGain = 1 + bonus;
+        prof.data.scores[activeCategory] = (prof.data.scores[activeCategory] || 0) + totalGain;
+        toastBox.innerHTML = bonus > 0
+          ? `<span>إجابة صحيحة! +1 نقطة و<strong>+${bonus} بونص سلسلة (${streak})</strong></span>`
+          : `<span>إجابة صحيحة! +1 نقطة</span>`;
+      } else {
+        if (btnEl) btnEl.classList.add("wrong");
+        streak = 0;
+        toastBox.textContent = chosen === null
+          ? `انتهى الوقت! الإجابة الصحيحة: ${currentQ.answer}`
+          : `إجابة خاطئة! الإجابة الصحيحة: ${currentQ.answer}`;
+      }
+
+      scoreVal.textContent = prof.data.scores[activeCategory] || 0;
+      streakVal.textContent = `${streak} 🔥`;
+      syncLeaderboardEntry();
+      saveState();
+      renderCategories();
+      nextQBtn.style.display = "block";
+    }
+
+    function renderLeaderboard() {
+      const tabs = [{ id: "all", name: "الترتيب العام" }, ...CATEGORIES];
+      lbTabs.innerHTML = "";
+      tabs.forEach(t => {
+        const b = document.createElement("button");
+        b.className = `lb-tab ${activeLbCat === t.id ? "active" : ""}`;
+        b.textContent = t.name;
+        b.onclick = () => {
+          activeLbCat = t.id;
+          renderLeaderboard();
+        };
+        lbTabs.appendChild(b);
+      });
+
+      const entries = Object.entries(state.leaderboard).map(([name, scores]) => {
+        const total = CATEGORIES.reduce((sum, c) => sum + (scores[c.id] || 0), 0);
+        const val = activeLbCat === "all" ? total : (scores[activeLbCat] || 0);
+        const breakdown = CATEGORIES.map(c => `${c.name}: ${scores[c.id] || 0}`).join(" · ");
+        return { name, val, total, breakdown };
+      }).sort((a, b) => b.val - a.val || b.total - a.total);
+
+      lbList.innerHTML = entries.length ? "" : `<div class="muted">لا توجد حسابات مسجلة في ترتيب هذا الأسبوع بعد.</div>`;
+      entries.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "lb-row";
+        row.innerHTML = `
+          <div>
+            <strong>#${idx + 1} ${item.name}</strong>
+            <small>${item.breakdown}</small>
+          </div>
+          <strong>${item.val} نقطة</strong>
+        `;
+        lbList.appendChild(row);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.panel).classList.add("active");
+        if (btn.dataset.panel === "lbPanel") renderLeaderboard();
+      };
+    });
+
+    document.getElementById("quickAuthBtn").onclick = () => {
+      document.querySelector('.tab-btn[data-panel="authPanel"]').click();
+    };
+
+    document.getElementById("backToCatsBtn").onclick = () => {
+      clearTimer();
+      gameScreen.style.display = "none";
+      categoryScreen.style.display = "block";
+      renderCategories();
+    };
+
+    nextQBtn.onclick = loadNextQuestion;
+
+    document.getElementById("loginBtn").onclick = async () => {
+      const username = document.getElementById("usernameInput").value.trim();
+      const password = document.getElementById("passwordInput").value;
+      const msg = document.getElementById("authMsg");
+      if (!username || password.length < 4) {
+        msg.textContent = "اكتب اسم مستخدم وكلمة مرور (4 أحرف على الأقل).";
+        return;
+      }
+      const passHash = await hashPassword(password);
+      if (!state.users[username]) {
+        state.users[username] = {
+          passHash,
+          answeredIds: [],
+          scores: { history: 0, geography: 0, language: 0, challenges: 0, general: 0 }
+        };
+        state.sessionUser = username;
+        syncLeaderboardEntry();
+        saveState();
+        msg.textContent = `تم إنشاء الحساب وتسجيل الدخول باسم ${username}.`;
+      } else if (state.users[username].passHash === passHash) {
+        state.sessionUser = username;
+        syncLeaderboardEntry();
+        saveState();
+        msg.textContent = `أهلاً بعودتك يا ${username}!`;
+      } else {
+        msg.textContent = "كلمة المرور غير صحيحة لهذا الحساب.";
+        return;
+      }
+      renderUserBanner();
+    };
+
+    document.getElementById("guestBtn").onclick = () => {
+      state.sessionUser = null;
+      saveState();
+      document.getElementById("authMsg").textContent = "تم التبديل إلى وضع الضيف.";
+      renderUserBanner();
+    };
+
+    document.getElementById("logoutBtn").onclick = () => {
+      state.sessionUser = null;
+      saveState();
+      document.getElementById("authMsg").textContent = "تم تسجيل الخروج.";
+      renderUserBanner();
+    };
+
+    document.getElementById("resetQuestionsBtn").onclick = () => {
+      const prof = getCurrentProfile();
+      prof.data.answeredIds = [];
+      saveState();
+      renderCategories();
+      document.getElementById("authMsg").textContent = "تمت إعادة ضبط قائمة الأسئلة المجابة.";
+    };
+
+    renderUserBanner();
+    renderLeaderboard();
+  </script>
 </body>
 </html>
