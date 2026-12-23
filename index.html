@@ -258,7 +258,6 @@
       <button class="tab-btn" data-panel="authPanel">الحساب</button>
     </div>
 
-    <!-- شاشة اللعب -->
     <section id="playPanel" class="panel active">
       <div class="card" id="userBanner">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -295,7 +294,6 @@
       </div>
     </section>
 
-    <!-- شاشة الترتيب -->
     <section id="lbPanel" class="panel">
       <div class="card">
         <h3 style="margin:0 0 10px;">لوحة الترتيب الأسبوعي</h3>
@@ -304,7 +302,6 @@
       </div>
     </section>
 
-    <!-- شاشة الحساب -->
     <section id="authPanel" class="panel">
       <div class="card">
         <h3 style="margin:0 0 10px;">تسجيل الدخول أو إنشاء حساب</h3>
@@ -601,12 +598,9 @@
       const prof = getCurrentProfile();
       categoryGrid.innerHTML = "";
       CATEGORIES.forEach(cat => {
-        const total = QUESTIONS.filter(q => q.category === cat.id).length;
-        const done = QUESTIONS.filter(q => q.category === cat.id && prof.data.answeredIds.includes(q.id)).length;
-        const remaining = total - done;
         const btn = document.createElement("button");
         btn.className = "cat-btn";
-        btn.innerHTML = `<span>${cat.name}</span><small>نقاطك: ${prof.data.scores[cat.id] || 0} · متبقي: ${remaining}/${total}</small>`;
+        btn.innerHTML = `<span>${cat.name}</span><small>نقاطك: ${prof.data.scores[cat.id] || 0}</small>`;
         btn.onclick = () => startCategory(cat.id);
         categoryGrid.appendChild(btn);
       });
@@ -653,7 +647,7 @@
 
       currentQ = queue.pop();
       const catName = CATEGORIES.find(c => c.id === activeCategory)?.name || "";
-      qMeta.textContent = `الفئة: ${catName} · متبقي في الجلسة: ${queue.length + 1}`;
+      qMeta.textContent = `الفئة: ${catName}`;
       questionText.textContent = currentQ.question;
 
       const shuffledOpts = shuffleArray(currentQ.options);
@@ -836,7 +830,7 @@
       prof.data.answeredIds = [];
       saveState();
       renderCategories();
-      document.getElementById("authMsg").textContent = "تمت إعادة ضبط قائمة الأسئلة المجابة.";
+      document.getElementById("authMsg").textContent = "تمت إعادة ضبط الأسئلة المجابة.";
     };
 
     renderUserBanner();
